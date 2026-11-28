@@ -20,7 +20,7 @@ The Xenon Download Manager extension for Chrome, Edge, Brave, Opera, Vivaldi, an
 ### Why each permission is requested
 - `downloads`: Intercepts browser downloads matching your rules and hands them off to Xenon Download Manager.
 - `contextMenus`: Adds right-click actions to download individual links, selected links, or all links on a page.
-- `nativeMessaging`: Communicates locally with `com.xdm.host` (the installed Xenon Download Manager desktop app).
+- `nativeMessaging`: Communicates locally with `com.xenon.downloader` (the installed Xenon Download Manager desktop app).
 - `cookies`: Passes session cookies for the specific URL being downloaded to your local Xenon app so authenticated downloads succeed.
 - `storage`: Saves your extension settings locally in the browser.
 - `webRequest`: Observes active-tab media streams, subtitles, redirects, and form-triggered downloads in memory (read-only).
