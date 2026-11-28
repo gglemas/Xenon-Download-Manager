@@ -139,7 +139,7 @@ Download the package that fits your workflow from [Releases](https://github.com/
 | `Xenon-<version>-setup.exe` | **Recommended Windows installer.** Installs the desktop app, bundled LGPL FFmpeg, and browser native messaging host automatically. |
 | `Xdm-<version>-x64.zip` | **Standard ZIP build.** Extract to a permanent folder and run `xdm.exe`. Settings are stored in `%APPDATA%`. |
 | `Xdm-<version>-portable.zip` | **Portable build.** Includes a `data` folder so all settings and downloads stay next to `xdm.exe` with zero registry writes. |
-| `mdm-chromium.zip` / `mdm-firefox.xpi` | Standalone browser extension packages *(also bundled inside the main Windows packages under `extension/`)*. |
+| `xdm-chromium.zip` / `xdm-firefox.xpi` | Standalone browser extension packages *(also bundled inside the main Windows packages under `extension/`)*. |
 
 ---
 
@@ -147,7 +147,7 @@ Download the package that fits your workflow from [Releases](https://github.com/
 
 1. **Native Messaging Host:** Installed automatically by `Xenon-<version>-setup.exe`. For portable folders, run `.\xdm-nmhost.exe --register` from the program folder.
 2. **Chrome / Edge / Brave / Opera / Vivaldi:** Open `chrome://extensions` (or your browser's extensions page), enable **Developer mode**, click **Load unpacked**, select the **`extension\chromium`** folder next to `xdm.exe`, and pin **Xenon Download Manager**.
-3. **Mozilla Firefox:** Open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on...**, and select **`extension\mdm-firefox.xpi`**.
+3. **Mozilla Firefox:** Open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on...**, and select **`extension\xdm-firefox.xpi`**.
 4. **Everyday tips:** Hold **`Alt` + click** to let the browser handle a single download; use the floating **Xenon** video button on media players for up to 8K quality, audio tracks, and container selection.
 
 ---
@@ -280,7 +280,7 @@ Download the package that fits your workflow from [Releases](https://github.com/
 | `Xenon-<sürüm>-setup.exe` | **Önerilen kurulum sihirbazı.** Uygulamayı, yerleşik FFmpeg'i ve tarayıcı iletişim köprüsünü tek seferde kurar. |
 | `Xdm-<sürüm>-x64.zip` | **Standart ZIP paketi.** İstediğiniz bir klasöre çıkarıp `xdm.exe` dosyasını çalıştırın. Ayarlar `%APPDATA%` içinde saklanır. |
 | `Xdm-<sürüm>-portable.zip` | **Taşınabilir (Portable) paket.** İçindeki `data` klasörü sayesinde tüm ayarlar ve indirme listesi uygulamanın yanında tutulur; kayıt defterine yazmaz. |
-| `mdm-chromium.zip` / `mdm-firefox.xpi` | Yalnızca tarayıcı uzantısını ayrıca indirmek isteyenler için ek paketler *(ana Windows paketlerinin içinde `extension/` klasöründe de bulunur)*. |
+| `xdm-chromium.zip` / `xdm-firefox.xpi` | Yalnızca tarayıcı uzantısını ayrıca indirmek isteyenler için ek paketler *(ana Windows paketlerinin içinde `extension/` klasöründe de bulunur)*. |
 
 ---
 
@@ -288,7 +288,7 @@ Download the package that fits your workflow from [Releases](https://github.com/
 
 1. **Masaüstü Köprüsü:** `Xenon-<sürüm>-setup.exe` kurulumu tarayıcı köprüsünü otomatik kaydeder. Taşınabilir pakette program klasöründen `.\xdm-nmhost.exe --register` komutunu çalıştırabilirsiniz *(uygulama içindeki **Yardım → Tarayıcı uzantısı kılavuzu** penceresi doğrudan `extension` klasörünü açar)*.
 2. **Chrome / Edge / Brave / Opera / Vivaldi:** `chrome://extensions` (veya tarayıcınızın uzantılar sayfası) → **Geliştirici modu** → **Paketlenmemiş öğe yükle** → `xdm.exe` yanındaki **`extension\chromium`** klasörünü seçin ve uzantıyı araç çubuğuna sabitleyin.
-3. **Mozilla Firefox:** `about:debugging#/runtime/this-firefox` → **Geçici Eklenti Yükle...** → **`extension\mdm-firefox.xpi`** dosyasını seçin.
+3. **Mozilla Firefox:** `about:debugging#/runtime/this-firefox` → **Geçici Eklenti Yükle...** → **`extension\xdm-firefox.xpi`** dosyasını seçin.
 4. **Kullanım ipuçları:** Tek bağlantıyı tarayıcıyla indirmek için **`Alt` + tıklayın**; video oynatıcılardaki **Xenon** düğmesiyle 8K'ya kadar çözünürlük, ses ve kapsayıcı (`MP4`/`TS`/`MKV`/`FLV`/`MOV`) seçebilirsiniz.
 
 ---
