@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<title>Xenon Işınla</title>
+<!--
+  Xenon Beam (P2P): the one QR code a phone scans. With a code after '#' (app.html#7-guitar-revenge)
+  the page opens the Wormhole app with it (wormhole-transfer:<code>), so the transfer starts; a
+  phone without the app is sent to its store (Google Play on Android, the App Store on an iPhone
+  or iPad). Without a code it is the app's install page. The code stays on the phone: what follows
+  '#' is never sent to the server. Published at
+  https://gglemas.github.io/Xenon-Download-Manager/app.html (tools/beam/app.html in the source).
+-->
+<style>
+  :root { --accent: #0a84ff; --muted: color-mix(in srgb, CanvasText 62%, Canvas); --line: color-mix(in srgb, CanvasText 14%, Canvas); }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: Canvas; color: CanvasText;
+         font: 16px/1.5 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+  main { width: min(30rem, 100%); padding: 2rem 1.4rem 1.6rem; }
+  .brand { display: flex; align-items: center; gap: .6rem; font-weight: 600; color: var(--muted); font-size: .95rem; }
+  .brand svg { width: 28px; height: 28px; }
+  h1 { font-size: 1.45rem; line-height: 1.25; margin: 1.1rem 0 .4rem; }
+  p.lead { margin: 0 0 1.2rem; color: var(--muted); }
+  .code { display: flex; align-items: center; justify-content: space-between; gap: .8rem; padding: .75rem 1rem;
+          border: 1px solid var(--line); border-radius: .8rem; margin: 0 0 1rem; font-weight: 600; font-size: 1.1rem; }
+  .code small { display: block; font-weight: 400; font-size: .8rem; color: var(--muted); }
+  .code button { font: inherit; font-size: .9rem; padding: .35rem .8rem; border-radius: .5rem; border: 1px solid var(--line);
+                 background: transparent; color: inherit; cursor: pointer; }
+  a.btn { display: flex; align-items: center; justify-content: center; gap: .5rem; margin: .55rem 0; padding: .85rem 1rem;
+          border-radius: .75rem; text-decoration: none; font-weight: 600; background: var(--accent); color: #fff; }
+  a.btn.alt { background: transparent; color: inherit; border: 1px solid var(--line); }
+  ol { margin: 1.4rem 0 0; padding-left: 1.3rem; color: var(--muted); }
+  ol li { margin: .35rem 0; }
+  footer { margin-top: 1.6rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .8rem; color: var(--muted); }
+  footer a { color: inherit; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="2" y="4" width="13" height="10" rx="1.6"/><path d="M6 18.5h5M8.5 14v4.5"/>
+      <rect x="16.5" y="8" width="5.5" height="12" rx="1.4"/><path d="M5.5 9h6.5m-2.3-2.3L12 9l-2.3 2.3" stroke="#0a84ff" stroke-width="1.8"/>
+    </svg>
+    <span data-t="brand">Xenon Işınla</span>
+  </div>
+
+  <h1 id="title" data-t="installTitle">Telefona Wormhole uygulamasını yükleyin</h1>
+  <p class="lead" id="lead" data-t="installLead">Xenon Download Manager, bilgisayar ile telefon arasında dosyaları Wormhole uygulaması üzerinden gönderir. Uygulama ücretsiz ve açık kaynaklıdır.</p>
+
+  <div class="code" id="codebox" hidden>
+    <div><small data-t="codeLabel">Aktarım kodu</small><span id="code"></span></div>
+    <button type="button" id="copy" data-t="copy">Kopyala</button>
+  </div>
+
+  <a class="btn" id="open" href="#" hidden data-t="open">Wormhole'da aç</a>
+  <a class="btn" id="android" href="https://play.google.com/store/apps/details?id=eu.heili.wormhole" data-t="android">Google Play'den yükleyin</a>
+  <a class="btn" id="ios" href="https://apps.apple.com/app/wormhole-file-transfer/id6753897991" data-t="ios">App Store'dan yükleyin</a>
+  <a class="btn alt" id="fdroid" href="https://f-droid.org/packages/eu.heili.wormhole" data-t="fdroid">F-Droid'den yükleyin</a>
+
+  <ol id="steps">
+    <li data-t="step1">Wormhole uygulamasını yükleyin.</li>
+    <li data-t="step2">Bilgisayarda Xenon'un Işınla penceresini açın ve Telefonla'yı seçin.</li>
+    <li data-t="step3">Dosya gönderirken bilgisayardaki karekodu telefonun kamerasıyla okutun; telefondan gönderirken uygulamadaki kodu bilgisayara yazın.</li>
+  </ol>
+
+  <footer>
+    <span data-t="privacy">Kod yalnızca bu telefonda okunur, sunucuya gönderilmez. Aktarım uçtan uca şifrelidir.</span><br>
+    Wormhole &copy; Lukas Heiligenbrunner, GPL-3.0 &middot;
+    <a href="https://github.com/wormhole-app/wormhole">github.com/wormhole-app/wormhole</a>
+  </footer>
+</main>
+<script>
+(function () {
+  var en = !/^tr\b/i.test(navigator.language || "tr");
+  var EN = {
+    brand: "Xenon Beam",
+    installTitle: "Get the Wormhole app on your phone",
+    installLead: "Xenon Download Manager sends files between your computer and your phone through the Wormhole app. The app is free and open source.",
+    codeTitle: "Opening the transfer in Wormhole",
+    codeLead: "If the app doesn't open, install it and scan the QR code again, or type this code in the app.",
+    codeLabel: "Transfer code",
+    copy: "Copy", copied: "Copied",
+    open: "Open in Wormhole",
+    android: "Get it on Google Play", ios: "Download on the App Store", fdroid: "Get it on F-Droid",
+    step1: "Install the Wormhole app.",
+    step2: "On the computer, open Xenon's Beam window and choose With a phone.",
+    step3: "To get a file, scan the QR code on the computer with your phone's camera; to send one, type the app's code on the computer.",
+    privacy: "The code is read on this phone only; it is never sent to a server. Transfers are end-to-end encrypted."
+  };
+  var TR = { codeTitle: "Aktarım Wormhole'da açılıyor",
+             codeLead: "Uygulama açılmazsa yükleyip karekodu yeniden okutun ya da bu kodu uygulamaya yazın.",
+             copied: "Kopyalandı" };
+  function t(key) { return en ? EN[key] : (TR[key] || null); }
+  if (en) {
+    document.documentElement.lang = "en";
+    document.title = EN.brand;
+    document.querySelectorAll("[data-t]").forEach(function (el) {
+      var v = EN[el.getAttribute("data-t")]; if (v) el.textContent = v;
+    });
+  }
+
+  var ua = navigator.userAgent || "";
+  var ios = /iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var android = /Android/i.test(ua);
+  var play = document.getElementById("android").href;
+  var appStore = document.getElementById("ios").href;
+  // Only this phone's store (all of them on a computer).
+  if (ios) { document.getElementById("android").hidden = true; document.getElementById("fdroid").hidden = true; }
+  if (android) { document.getElementById("ios").hidden = true; }
+
+  var code = decodeURIComponent((location.hash || "").slice(1)).trim();
+  if (!/^\d+-[^\s]+$/.test(code)) {
+    // The install page: a phone goes straight to its store.
+    if (android) location.replace(play);
+    else if (ios) location.replace(appStore);
+    return;
+  }
+
+  document.getElementById("title").textContent = t("codeTitle") || "Aktarım Wormhole'da açılıyor";
+  document.getElementById("lead").textContent = t("codeLead") || document.getElementById("lead").textContent;
+  document.getElementById("code").textContent = code;
+  document.getElementById("codebox").hidden = false;
+  document.getElementById("copy").addEventListener("click", function () {
+    var b = this;
+    if (navigator.clipboard) navigator.clipboard.writeText(code).then(function () { b.textContent = en ? EN.copied : TR.copied; });
+  });
+
+  // Android: an intent link, which Chrome opens in the app, or follows to Google Play when the
+  // phone doesn't have it. Elsewhere the app's own scheme, and the store if nothing opened.
+  var deep = android
+    ? "intent:" + encodeURIComponent(code) + "#Intent;scheme=wormhole-transfer;package=eu.heili.wormhole;S.browser_fallback_url=" + encodeURIComponent(play) + ";end"
+    : "wormhole-transfer:" + code;
+  var open = document.getElementById("open");
+  open.href = deep;
+  open.hidden = false;
+  if (!android && !ios) return; // A computer: the instructions and the stores.
+
+  var left = false;
+  document.addEventListener("visibilitychange", function () { if (document.hidden) left = true; });
+  window.addEventListener("pagehide", function () { left = true; });
+  location.href = deep;
+  if (ios) setTimeout(function () { if (!left && !document.hidden) location.href = appStore; }, 2000);
+})();
+</script>
+</body>
+</html>
