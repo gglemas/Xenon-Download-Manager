@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Xenon Işınla - Wormhole</title>
+<!--
+  Xenon Beam (P2P): the one QR code a phone without the Wormhole app scans. This page sends an
+  Android phone to Google Play and an iPhone / iPad to the App Store. With a code after '#'
+  (app.html#7-guitar-revenge) it first opens the app with it (wormhole-transfer:), and goes to
+  the store only if nothing opened. The code stays on the phone: what follows '#' is never sent
+  to the server. Published at https://gglemas.github.io/Xenon-Download-Manager/app.html
+-->
+<style>
+  :root { color-scheme: light dark; --accent: #f39c12; }
+  body { font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; margin: 0;
+         min-height: 100vh; display: grid; place-items: center; background: Canvas; color: CanvasText; }
+  main { max-width: 26rem; padding: 2rem 1.5rem; text-align: center; }
+  h1 { font-size: 1.3rem; margin: 0 0 .5rem; }
+  p { margin: .4rem 0 1.2rem; opacity: .8; }
+  a.btn { display: block; margin: .6rem 0; padding: .85rem 1rem; border-radius: .7rem;
+          text-decoration: none; font-weight: 600; background: var(--accent); color: #111; }
+  a.btn.alt { background: transparent; color: inherit; border: 1px solid currentColor; opacity: .85; }
+  small { display: block; margin-top: 1.6rem; opacity: .6; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title">Wormhole uygulamasını yükleyin</h1>
+  <p id="lead">Xenon ile telefon arasında dosya göndermek için telefonunuzda Wormhole uygulaması gerekir.
+     <br><span lang="en">Install the Wormhole app to send files between Xenon and this phone.</span></p>
+  <a class="btn" id="open" href="#" hidden>Wormhole'da aç / Open in Wormhole</a>
+  <a class="btn" id="android" href="https://play.google.com/store/apps/details?id=eu.heili.wormhole">Google Play</a>
+  <a class="btn" id="ios" href="https://apps.apple.com/app/wormhole-file-transfer/id6753897991">App Store</a>
+  <a class="btn alt" id="fdroid" href="https://f-droid.org/packages/eu.heili.wormhole">F-Droid</a>
+  <small>Wormhole &copy; Lukas Heiligenbrunner, GPL-3.0 &middot;
+    <a href="https://github.com/wormhole-app/wormhole">github.com/wormhole-app/wormhole</a></small>
+</main>
+<script>
+(function () {
+  var ua = navigator.userAgent || "";
+  var ios = /iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var android = /Android/i.test(ua);
+  var store = ios ? document.getElementById("ios").href
+            : android ? document.getElementById("android").href : null;
+  // Only the store of this phone (both, and F-Droid, on a computer).
+  if (ios) { document.getElementById("android").hidden = true; document.getElementById("fdroid").hidden = true; }
+  if (android) { document.getElementById("ios").hidden = true; }
+
+  var code = decodeURIComponent((location.hash || "").slice(1));
+  if (/^\d+-\S+$/.test(code)) {
+    var deep = "wormhole-transfer:" + code;
+    var open = document.getElementById("open");
+    open.href = deep;
+    open.hidden = false;
+    document.getElementById("title").textContent = "Kod: " + code;
+    // The app opens and this page goes to the background; if it is still in front a moment
+    // later, the app isn't there: to the store.
+    var left = false;
+    document.addEventListener("visibilitychange", function () { if (document.hidden) left = true; });
+    location.href = deep;
+    if (store) setTimeout(function () { if (!left && !document.hidden) location.href = store; }, 1800);
+  } else if (store) {
+    location.replace(store);
+  }
+})();
+</script>
+</body>
+</html>
