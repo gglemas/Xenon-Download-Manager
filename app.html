@@ -7,11 +7,11 @@
 <meta name="color-scheme" content="light dark">
 <title>Xenon Işınla</title>
 <!--
-  Xenon Beam (P2P): the one QR code a phone scans. With a code after '#' (app.html#7-guitar-revenge)
-  the page opens the Wormhole app with it (wormhole-transfer:<code>), so the transfer starts; a
-  phone without the app is sent to its store (Google Play on Android, the App Store on an iPhone
-  or iPad). Without a code it is the app's install page. The code stays on the phone: what follows
-  '#' is never sent to the server. Published at
+  Xenon Beam (P2P): the QR code a phone scans. With a code after '#' (app.html#7-guitar-revenge)
+  the page opens any installed Magic Wormhole app (EasySend or Wormhole) via the standard
+  `wormhole-transfer:<code>` URI scheme without locking Android to a single package, and offers
+  direct buttons to open in EasySend or Wormhole or install either app. The code stays on the
+  phone: what follows '#' is never sent to the server. Published at
   https://gglemas.github.io/Xenon-Download-Manager/app.html (tools/beam/app.html in the source).
 -->
 <style>
@@ -32,6 +32,7 @@
   a.btn { display: flex; align-items: center; justify-content: center; gap: .5rem; margin: .55rem 0; padding: .85rem 1rem;
           border-radius: .75rem; text-decoration: none; font-weight: 600; background: var(--accent); color: #fff; }
   a.btn.alt { background: transparent; color: inherit; border: 1px solid var(--line); }
+  .section-label { margin: 1.1rem 0 .3rem; font-size: .82rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
   ol { margin: 1.4rem 0 0; padding-left: 1.3rem; color: var(--muted); }
   ol li { margin: .35rem 0; }
   footer { margin-top: 1.6rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .8rem; color: var(--muted); }
@@ -49,27 +50,33 @@
     <span data-t="brand">Xenon Işınla</span>
   </div>
 
-  <h1 id="title" data-t="installTitle">Telefona Wormhole uygulamasını yükleyin</h1>
-  <p class="lead" id="lead" data-t="installLead">Xenon Download Manager, bilgisayar ile telefon arasında dosyaları Wormhole uygulaması üzerinden gönderir. Uygulama ücretsiz ve açık kaynaklıdır.</p>
+  <h1 id="title" data-t="installTitle">Telefona EasySend veya Wormhole yükleyin</h1>
+  <p class="lead" id="lead" data-t="installLead">Xenon Download Manager, bilgisayar ile telefon arasında dosyaları EasySend veya Wormhole uygulaması üzerinden (Magic Wormhole ve aynı Wi-Fi'da LocalSend ile) gönderir. İkisi de ücretsiz ve açık kaynaklıdır.</p>
 
   <div class="code" id="codebox" hidden>
     <div><small data-t="codeLabel">Aktarım kodu</small><span id="code"></span></div>
     <button type="button" id="copy" data-t="copy">Kopyala</button>
   </div>
 
-  <a class="btn" id="open" href="#" hidden data-t="open">Wormhole'da aç</a>
-  <a class="btn" id="android" href="https://play.google.com/store/apps/details?id=eu.heili.wormhole" data-t="android">Google Play'den yükleyin</a>
-  <a class="btn" id="ios" href="https://apps.apple.com/app/wormhole-file-transfer/id6753897991" data-t="ios">App Store'dan yükleyin</a>
-  <a class="btn alt" id="fdroid" href="https://f-droid.org/packages/eu.heili.wormhole" data-t="fdroid">F-Droid'den yükleyin</a>
+  <a class="btn" id="open" href="#" hidden data-t="open">Uygulamada aç</a>
+  <a class="btn alt" id="openEasysend" href="#" hidden data-t="openEasysend">EasySend'de aç</a>
+  <a class="btn alt" id="openWormhole" href="#" hidden data-t="openWormhole">Wormhole'da aç</a>
+
+  <div class="section-label" data-t="appsHeading">Uygulamalar</div>
+  <a class="btn" id="easysend" href="https://xmhrnx.github.io/easysend/" data-t="easysend">EasySend'i indir (Android &amp; iOS)</a>
+  <a class="btn alt" id="android" href="https://play.google.com/store/apps/details?id=eu.heili.wormhole" data-t="android">Wormhole · Google Play</a>
+  <a class="btn alt" id="ios" href="https://apps.apple.com/app/wormhole-file-transfer/id6753897991" data-t="ios">Wormhole · App Store</a>
+  <a class="btn alt" id="fdroid" href="https://f-droid.org/packages/eu.heili.wormhole" data-t="fdroid">Wormhole · F-Droid</a>
 
   <ol id="steps">
-    <li data-t="step1">Wormhole uygulamasını yükleyin.</li>
-    <li data-t="step2">Bilgisayarda Xenon'un Işınla penceresini açın ve Telefonla'yı seçin.</li>
-    <li data-t="step3">Dosya gönderirken bilgisayardaki karekodu telefonun kamerasıyla okutun; telefondan gönderirken uygulamadaki kodu bilgisayara yazın.</li>
+    <li data-t="step1">Telefonunuza EasySend veya Wormhole uygulamasını yükleyin.</li>
+    <li data-t="step2">Bilgisayarda Xenon'un Işınla penceresini açın ve Telefonla (veya aynı Wi-Fi için Yakındaki) sekmesini seçin.</li>
+    <li data-t="step3">Dosya gönderirken karekodu telefonunuzla okutun; telefondan gönderirken uygulamadaki kodu bilgisayara yazın.</li>
   </ol>
 
   <footer>
     <span data-t="privacy">Kod yalnızca bu telefonda okunur, sunucuya gönderilmez. Aktarım uçtan uca şifrelidir.</span><br>
+    EasySend &middot; <a href="https://github.com/xmhrnx/easysend">github.com/xmhrnx/easysend</a><br>
     Wormhole &copy; Lukas Heiligenbrunner, GPL-3.0 &middot;
     <a href="https://github.com/wormhole-app/wormhole">github.com/wormhole-app/wormhole</a>
   </footer>
@@ -79,22 +86,30 @@
   var en = !/^tr\b/i.test(navigator.language || "tr");
   var EN = {
     brand: "Xenon Beam",
-    installTitle: "Get the Wormhole app on your phone",
-    installLead: "Xenon Download Manager sends files between your computer and your phone through the Wormhole app. The app is free and open source.",
-    codeTitle: "Opening the transfer in Wormhole",
-    codeLead: "If the app doesn't open, install it and scan the QR code again, or type this code in the app.",
+    installTitle: "Get EasySend or Wormhole on your phone",
+    installLead: "Xenon Download Manager sends files between your computer and your phone through EasySend or the Wormhole app (Magic Wormhole over the internet, or LocalSend on the same Wi-Fi). Both are free and open source.",
+    codeTitle: "Opening the transfer on your phone",
+    codeLead: "If the app doesn't open automatically, tap one of the buttons below or paste the code into EasySend / Wormhole.",
     codeLabel: "Transfer code",
     copy: "Copy", copied: "Copied",
-    open: "Open in Wormhole",
-    android: "Get it on Google Play", ios: "Download on the App Store", fdroid: "Get it on F-Droid",
-    step1: "Install the Wormhole app.",
-    step2: "On the computer, open Xenon's Beam window and choose With a phone.",
-    step3: "To get a file, scan the QR code on the computer with your phone's camera; to send one, type the app's code on the computer.",
+    open: "Open in app",
+    openEasysend: "Open in EasySend",
+    openWormhole: "Open in Wormhole",
+    appsHeading: "Install an app",
+    easysend: "Get EasySend (Android & iOS)",
+    android: "Wormhole · Google Play",
+    ios: "Wormhole · App Store",
+    fdroid: "Wormhole · F-Droid",
+    step1: "Install EasySend or Wormhole on your phone.",
+    step2: "On the computer, open Xenon's Beam window and choose With a phone (or Nearby on the same Wi-Fi).",
+    step3: "To receive a file, scan the QR code on the computer; to send one, type the app's code on the computer.",
     privacy: "The code is read on this phone only; it is never sent to a server. Transfers are end-to-end encrypted."
   };
-  var TR = { codeTitle: "Aktarım Wormhole'da açılıyor",
-             codeLead: "Uygulama açılmazsa yükleyip karekodu yeniden okutun ya da bu kodu uygulamaya yazın.",
-             copied: "Kopyalandı" };
+  var TR = {
+    codeTitle: "Aktarım uygulamada açılıyor",
+    codeLead: "Uygulama otomatik açılmazsa aşağıdaki düğmelerden birine dokunun veya kodu EasySend / Wormhole uygulamasına yapıştırın.",
+    copied: "Kopyalandı"
+  };
   function t(key) { return en ? EN[key] : (TR[key] || null); }
   if (en) {
     document.documentElement.lang = "en";
@@ -108,20 +123,22 @@
   var ios = /iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
   var android = /Android/i.test(ua);
   var play = document.getElementById("android").href;
-  var appStore = document.getElementById("ios").href;
-  // Only this phone's store (all of them on a computer).
-  if (ios) { document.getElementById("android").hidden = true; document.getElementById("fdroid").hidden = true; }
-  if (android) { document.getElementById("ios").hidden = true; }
+  var easysendReleases = "https://github.com/xmhrnx/easysend/releases/latest";
+  if (android) {
+    document.getElementById("easysend").href = easysendReleases;
+    document.getElementById("ios").hidden = true;
+  }
+  if (ios) {
+    document.getElementById("android").hidden = true;
+    document.getElementById("fdroid").hidden = true;
+  }
 
   var code = decodeURIComponent((location.hash || "").slice(1)).trim();
   if (!/^\d+-[^\s]+$/.test(code)) {
-    // The install page: a phone goes straight to its store.
-    if (android) location.replace(play);
-    else if (ios) location.replace(appStore);
     return;
   }
 
-  document.getElementById("title").textContent = t("codeTitle") || "Aktarım Wormhole'da açılıyor";
+  document.getElementById("title").textContent = t("codeTitle") || "Aktarım uygulamada açılıyor";
   document.getElementById("lead").textContent = t("codeLead") || document.getElementById("lead").textContent;
   document.getElementById("code").textContent = code;
   document.getElementById("codebox").hidden = false;
@@ -130,21 +147,29 @@
     if (navigator.clipboard) navigator.clipboard.writeText(code).then(function () { b.textContent = en ? EN.copied : TR.copied; });
   });
 
-  // Android: an intent link, which Chrome opens in the app, or follows to Google Play when the
-  // phone doesn't have it. Elsewhere the app's own scheme, and the store if nothing opened.
-  var deep = android
-    ? "intent:" + encodeURIComponent(code) + "#Intent;scheme=wormhole-transfer;package=eu.heili.wormhole;S.browser_fallback_url=" + encodeURIComponent(play) + ";end"
-    : "wormhole-transfer:" + code;
+  // Generic `wormhole-transfer:<code>` URI lets the OS route to whichever compatible app is
+  // installed (EasySend or Wormhole), instead of locking Android exclusively to one package.
+  var genericUri = "wormhole-transfer:" + code;
   var open = document.getElementById("open");
-  open.href = deep;
+  open.href = genericUri;
   open.hidden = false;
-  if (!android && !ios) return; // A computer: the instructions and the stores.
 
-  var left = false;
-  document.addEventListener("visibilitychange", function () { if (document.hidden) left = true; });
-  window.addEventListener("pagehide", function () { left = true; });
-  location.href = deep;
-  if (ios) setTimeout(function () { if (!left && !document.hidden) location.href = appStore; }, 2000);
+  if (android) {
+    var openEs = document.getElementById("openEasysend");
+    openEs.href = "intent:" + encodeURIComponent(code)
+      + "#Intent;scheme=wormhole-transfer;package=app.easysend;S.browser_fallback_url="
+      + encodeURIComponent(easysendReleases) + ";end";
+    openEs.hidden = false;
+
+    var openWh = document.getElementById("openWormhole");
+    openWh.href = "intent:" + encodeURIComponent(code)
+      + "#Intent;scheme=wormhole-transfer;package=eu.heili.wormhole;S.browser_fallback_url="
+      + encodeURIComponent(play) + ";end";
+    openWh.hidden = false;
+  }
+
+  if (!android && !ios) return;
+  location.href = genericUri;
 })();
 </script>
 </body>
